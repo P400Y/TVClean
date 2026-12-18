@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.TVClean" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#08090B</item>
+        <item name="android:navigationBarColor">#08090B</item>
+        <item name="android:windowBackground">#111317</item>
+    </style>
+</resources>

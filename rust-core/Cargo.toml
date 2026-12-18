@@ -1,0 +1,24 @@
+[package]
+name = "tvclean_core"
+version = "1.0.0"
+edition = "2021"
+description = "High-speed native Rust ADB protocol framer, command allowlist validator, and TV package safety classifier for TVClean (Android JNI + iOS C-ABI FFI)."
+license = "Apache-2.0"
+
+[lib]
+name = "tvclean_core"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[[bin]]
+name = "tvclean-cli"
+path = "src/bin/tvclean_cli.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
